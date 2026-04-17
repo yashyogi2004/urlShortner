@@ -1,0 +1,11 @@
+const mongoose = require("mongoose");
+
+const urlSchema = new mongoose.Schema({
+    originalUrl: { type: String, required: true },
+    shortUrl: { type: String, unique: true, required: true },
+    clicks: { type: Number, default: 0 },
+    expireAt: { type: Date, default: () => Date.now() + 30*24*60*60*1000 }, // Expires in 30 days
+    createdAt: { type: Date, default: Date.now },
+});
+
+module.exports = mongoose.model("Url", urlSchema);
